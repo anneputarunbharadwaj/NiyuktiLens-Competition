@@ -9,6 +9,7 @@ from zipfile import ZipFile
 
 from build_demo_release import PUBLIC_FILES, git
 
+BASELINE = "c4685d515de93f0b16459f83f7f49c90ad8873f8"
 INVENTORY = frozenset(PUBLIC_FILES) | {
     ".github/workflows/release.yml",
     ".gitignore",
@@ -17,6 +18,15 @@ INVENTORY = frozenset(PUBLIC_FILES) | {
     "scripts/audit_release.py",
     "scripts/build_demo_release.py",
     "scripts/run_mutations.py",
+}
+PHASE4C_DOCUMENTS = {
+    "docs/submission/JUDGE_DEMO.md",
+    "docs/submission/JUDGING_EVIDENCE.md",
+    "docs/submission/THIRD_PARTY_NOTICES.md",
+    "docs/verification/PHASE_4C_FINAL_SUBMISSION_READINESS.md",
+}
+BASELINE_INVENTORY = (INVENTORY - PHASE4C_DOCUMENTS) | {
+    "docs/verification/PHASE_4B_RELEASE_READINESS.md"
 }
 TEXT_FLAGS = (
     re.compile(rb"gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{35,}"),
@@ -59,7 +69,7 @@ def inspect_blob(path: str, data: bytes) -> None:
 def audit_history(commit: str) -> dict[str, bytes]:
     pending = [commit]
     visited = set()
-    root_count = 0
+    roots = set()
     release_blobs = {}
     while pending:
         current = pending.pop()
@@ -72,7 +82,8 @@ def audit_history(commit: str) -> dict[str, bytes]:
         ]
         if len(parents) > 1:
             raise ValueError("Release ancestry must be linear")
-        root_count += not parents
+        if not parents:
+            roots.add(current)
         pending.extend(parents)
         for line in headers.splitlines():
             if line.startswith((b"author ", b"committer ")) and not re.search(
@@ -81,22 +92,23 @@ def audit_history(commit: str) -> dict[str, bytes]:
                 raise ValueError("Use the configured GitHub no-reply commit identity")
         if any(flag.search(message) for flag in TEXT_FLAGS):
             raise ValueError("Restricted content marker in a release commit message")
+        expected = BASELINE_INVENTORY if current == BASELINE else INVENTORY
         files = {}
         for entry in git("ls-tree", "-r", "-z", current).rstrip(b"\0").split(b"\0"):
             meta, name = entry.split(b"\t", 1)
             mode, kind, oid = meta.split()
             path = name.decode()
-            if path not in INVENTORY or mode != b"100644" or kind != b"blob":
+            if path not in expected or mode != b"100644" or kind != b"blob":
                 raise ValueError(f"Unexpected release path or Git mode at {path}")
             data = git("cat-file", "blob", oid.decode())
             inspect_blob(path, data)
             files[path] = data
-        if files.keys() != INVENTORY:
+        if files.keys() != expected:
             raise ValueError("Release commit inventory differs from the allowlist")
         if current == commit:
             release_blobs = files
-    if root_count != 1:
-        raise ValueError("Expected one independent release root")
+    if roots != {BASELINE}:
+        raise ValueError("Expected the independently reviewed Phase 4B release root")
     print(
         f"Checked {len(visited)} release commits and {len(release_blobs)} allowlisted head files."
     )

@@ -2,7 +2,7 @@ name: Competition demo release
 
 on:
   push:
-    branches: [release/competition-demo]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   verify-release:
-    if: github.ref == 'refs/heads/release/competition-demo'
+    if: github.repository == 'anneputarunbharadwaj/NiyuktiLens-Competition' && github.ref == 'refs/heads/main'
     name: Release (${{ matrix.os }})
     strategy:
       fail-fast: false
@@ -38,7 +38,7 @@ jobs:
         run: |
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           python scripts/audit_release.py "$GITHUB_SHA"
-      - run: python -m pip install --no-deps -r requirements.lock
+      - run: python -m pip --isolated install --index-url https://pypi.org/simple --no-deps -r requirements.lock
       - run: python -m pip check
       - run: python -m ruff check src research scripts
       - run: python -m ruff format --check src research scripts

@@ -8,7 +8,7 @@ This competition demo runs locally with three fictional notices. The overall res
 
 ## Run the demo
 
-Install **CPython 3.13.15**. Open a terminal at the root of the extracted ZIP or a checkout of `release/competition-demo`. The first dependency installation requires access to PyPI or an equivalent wheel cache. The running demo uses loopback only.
+Install **CPython 3.13.15**. Open a terminal at the root of the extracted ZIP or a checkout of this repository. The first dependency installation can use public PyPI. The running demo uses loopback only.
 
 ### Windows PowerShell
 
@@ -18,6 +18,8 @@ py -3.13 -m venv .venv
 & .\.venv\Scripts\python.exe -m pip check
 & .\.venv\Scripts\python.exe -m uvicorn research.product_demo.api:create_app --factory --app-dir src --host 127.0.0.1 --port 8766 --no-access-log
 ```
+
+If the Windows `py` launcher cannot find CPython 3.13.15, invoke that installation's `python.exe` with `-m venv .venv` in the first step.
 
 ### Ubuntu or macOS
 
@@ -37,7 +39,7 @@ Open [the local workspace](http://127.0.0.1:8766).
 3. Open the revised age citation to inspect its edition, document version, page and clause. Return to the existing assessment.
 4. Run the incomplete profile and inspect the unresolved checks. Open **Research status** and **Approval desk** to see where independent evidence and approval are still needed.
 
-[Assessment](docs/verification/screenshots/assessment-desktop.png) · [Citation viewer](docs/verification/screenshots/evidence-desktop.png) · [Mobile](docs/verification/screenshots/workspace-mobile.png)
+[Two-minute demo script](docs/submission/JUDGE_DEMO.md) · [Assessment](docs/verification/screenshots/assessment-desktop.png) · [Citation viewer](docs/verification/screenshots/evidence-desktop.png) · [Mobile](docs/verification/screenshots/workspace-mobile.png)
 
 ## Verify
 
@@ -56,6 +58,6 @@ python scripts/build_demo_release.py "$(git rev-parse HEAD)" niyuktilens-demo.zi
 python scripts/audit_release.py "$(git rev-parse HEAD)" --zip niyuktilens-demo.zip --checksum niyuktilens-demo.sha256
 ```
 
-For the commit argument in PowerShell, use `(git rev-parse HEAD)`. The package manifest pins every included file to the stated Git commit. The GitHub workflow publishes the verified ZIP and checksum as workflow artifacts for users with repository access.
+For the commit argument in PowerShell, use `(git rev-parse HEAD)`. The package manifest pins each file to the stated Git commit. The Windows and Ubuntu workflow builds, verifies and uploads the ZIP and SHA-256 for the checked-out revision. The workflow link will show hosted results after publication.
 
-[Architecture and Codex evidence](docs/submission/DEMO_RELEASE_EVIDENCE.md) · [Phase 4B verification](docs/verification/PHASE_4B_RELEASE_READINESS.md) · [Hosted Windows and Ubuntu workflow](https://github.com/anneputarunbharadwaj/NiyuktiLens/actions/workflows/release.yml?query=branch%3Arelease%2Fcompetition-demo)
+[Architecture and Codex evidence](docs/submission/DEMO_RELEASE_EVIDENCE.md) · [Judging evidence](docs/submission/JUDGING_EVIDENCE.md) · [Verification and limitations](docs/verification/PHASE_4C_FINAL_SUBMISSION_READINESS.md) · [Third-party notices](docs/submission/THIRD_PARTY_NOTICES.md) · [Windows and Ubuntu workflow](https://github.com/anneputarunbharadwaj/NiyuktiLens-Competition/actions/workflows/release.yml)

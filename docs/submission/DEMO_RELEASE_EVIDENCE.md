@@ -23,14 +23,14 @@ The browser keeps selections for the current page session. The service takes onl
 | --- | --- |
 | Understand and plan | Defined the candidate and reviewer workflow, separated recruitment screening from authority, designed fixture provenance and abstention gates. |
 | Implement and debug | Built the typed evaluator and local browser workspace. Hardened response validation, replay chronology, citation binding, error recovery and archive generation. |
-| Test | Executed automated Python, browser, fixture-boundary, packaging and targeted mutation checks. The [release workflow](https://github.com/anneputarunbharadwaj/NiyuktiLens/actions/workflows/release.yml?query=branch%3Arelease%2Fcompetition-demo) provides exact-head hosted evidence when jobs complete. |
-| Independent review | A separate Codex reviewer inspected code and synthetic evidence, reproduced defects, and rechecked fixes. Phase 4B uses an additional independent publication review. |
-| Package and automate | Exported only the audited demo files into clean Git history and a reproducible ZIP, with configured Windows and Ubuntu checks. |
+| Test | Executed Python, browser, fixture-boundary, packaging and targeted mutation checks. The [release workflow](https://github.com/anneputarunbharadwaj/NiyuktiLens-Competition/actions/workflows/release.yml) identifies the exact revision for each hosted run. |
+| Independent review | A separate Codex reviewer inspected code and synthetic evidence, reproduced issues in citation and assessment handling, and rechecked the corrections. A separate Phase 4B publication review checked the original sanitized root and package. |
+| Package and automate | Preserved the approved release root in a standalone history and added competition documentation and the separate destination's Windows and Ubuntu workflow. |
 
 The Codex desktop session used the configured GPT-6.2-Sol with xhigh effort for multi-part verification and adversarial review. Deterministic tools performed the repeatable build and checks. No prompts, transcripts or personal candidate records ship with the demo.
 
 ## Scope of the evidence
 
-The private Phase 4A evidence baseline is `8a5af6b48a5618a0bff14ddacaff589f0a40ac13`. The shared runtime came from reviewed implementation `8aa9063c9677530e5ef41f53254d98cb050ba69a`. Their reported private suite results apply to that research inventory. This clean-history release carries only the synthetic runtime and tests that run with it.
+The parentless Phase 4B release commit `c4685d515de93f0b16459f83f7f49c90ad8873f8` supplies the reviewed runtime and synthetic tests. Earlier research evidence remains under separate custody. Phase 4C adds judge documentation and standalone release wiring. Git history records those changes at their actual commit dates.
 
-Automated tests and independent Codex reviews establish engineering behavior. Genuine human reviewers must authorize any official rule and adjudicate holdout answers. Production eligibility, official amendment activation, human validation, Phase 3G and unseen generalization remain **NO-GO**.
+Automated tests and independent Codex reviews establish engineering behavior. Genuine human reviewers must authorize any official rule and adjudicate holdout answers. Production eligibility, official amendment activation, human validation, Phase 3G and unseen generalization remain **NO-GO**. [Judging evidence and gaps](JUDGING_EVIDENCE.md)
