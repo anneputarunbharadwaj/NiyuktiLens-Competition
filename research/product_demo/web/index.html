@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="NiyuktiLens — a synthetic recruitment eligibility demonstration.">
+    <title>NiyuktiLens · Recruitment workspace</title>
+    <link rel="stylesheet" href="/assets/styles.css">
+    <script defer src="/assets/app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#workspace">Skip to main content</a>
+    <div class="shell">
+      <aside class="sidebar">
+        <a class="brand" href="#overview" aria-label="NiyuktiLens overview">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>Niyukti<span class="brand-accent">Lens</span><small>Recruitment workspace</small></span>
+        </a>
+        <button class="menu-button" id="menu-toggle" type="button" aria-expanded="false" aria-controls="sidebar-content">Menu</button>
+        <div class="sidebar-content" id="sidebar-content">
+          <span class="nav-caption">Workspace</span>
+          <nav class="nav" aria-label="Workspace">
+            <a href="#overview" data-section="overview"><span aria-hidden="true">▦</span>Overview</a>
+            <a href="#notices" data-section="notices"><span aria-hidden="true">▤</span>Notifications</a>
+            <a href="#assessment" data-section="assessment"><span aria-hidden="true">◉</span>Profile &amp; assessment</a>
+            <a href="#evidence" data-section="evidence"><span aria-hidden="true">◫</span>Evidence &amp; amendments</a>
+          </nav>
+          <span class="nav-caption review-caption">Verification</span>
+          <nav class="nav" aria-label="Verification">
+            <a href="#verification" data-section="verification"><span aria-hidden="true">◇</span>Research status</a>
+            <a href="#approval" data-section="approval"><span aria-hidden="true">▣</span>Approval desk</a>
+          </nav>
+          <div class="mode-card"><span class="mode-dot" aria-hidden="true"></span><div><strong>Offline demonstration</strong><p>Fictional notices and profiles</p></div></div>
+        </div>
+      </aside>
+      <div class="body-area">
+        <header class="topbar">
+          <div class="breadcrumb"><span>NiyuktiLens</span><span aria-hidden="true">/</span><strong id="section-name">Overview</strong></div>
+          <span class="demo-chip"><span aria-hidden="true"></span> Synthetic demo</span>
+        </header>
+        <main id="workspace" class="workspace" tabindex="-1" aria-busy="true">
+          <p role="status">Loading the demo workspace…</p>
+          <noscript>Enable JavaScript to use the local demonstration. No external scripts are required.</noscript>
+        </main>
+        <footer class="footer"><span>NiyuktiLens</span><span>Demonstration only · No official eligibility decision</span></footer>
+      </div>
+    </div>
+  </body>
+</html>
