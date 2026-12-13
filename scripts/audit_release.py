@@ -10,6 +10,7 @@ from zipfile import ZipFile
 from build_demo_release import PUBLIC_FILES, git
 
 BASELINE = "c4685d515de93f0b16459f83f7f49c90ad8873f8"
+PREPUBLICATION = "eaead2caef2c932224a3520606cead4a6964a98a"
 INVENTORY = frozenset(PUBLIC_FILES) | {
     ".github/workflows/release.yml",
     ".gitignore",
@@ -25,8 +26,13 @@ PHASE4C_DOCUMENTS = {
     "docs/submission/THIRD_PARTY_NOTICES.md",
     "docs/verification/PHASE_4C_FINAL_SUBMISSION_READINESS.md",
 }
-BASELINE_INVENTORY = (INVENTORY - PHASE4C_DOCUMENTS) | {
+PREPUBLICATION_INVENTORY = INVENTORY - {"LICENSE"}
+BASELINE_INVENTORY = (PREPUBLICATION_INVENTORY - PHASE4C_DOCUMENTS) | {
     "docs/verification/PHASE_4B_RELEASE_READINESS.md"
+}
+PRIOR_INVENTORIES = {
+    BASELINE: BASELINE_INVENTORY,
+    PREPUBLICATION: PREPUBLICATION_INVENTORY,
 }
 TEXT_FLAGS = (
     re.compile(rb"gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{35,}"),
@@ -92,7 +98,7 @@ def audit_history(commit: str) -> dict[str, bytes]:
                 raise ValueError("Use the configured GitHub no-reply commit identity")
         if any(flag.search(message) for flag in TEXT_FLAGS):
             raise ValueError("Restricted content marker in a release commit message")
-        expected = BASELINE_INVENTORY if current == BASELINE else INVENTORY
+        expected = PRIOR_INVENTORIES.get(current, INVENTORY)
         files = {}
         for entry in git("ls-tree", "-r", "-z", current).rstrip(b"\0").split(b"\0"):
             meta, name = entry.split(b"\t", 1)
@@ -109,6 +115,8 @@ def audit_history(commit: str) -> dict[str, bytes]:
             release_blobs = files
     if roots != {BASELINE}:
         raise ValueError("Expected the independently reviewed Phase 4B release root")
+    if commit != BASELINE and PREPUBLICATION not in visited:
+        raise ValueError("Expected the approved Phase 4C preparation commit")
     print(
         f"Checked {len(visited)} release commits and {len(release_blobs)} allowlisted head files."
     )

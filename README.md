@@ -8,6 +8,8 @@ This competition demo runs locally with three fictional notices. The overall res
 
 ## Run the demo
 
+Download the runnable ZIP and checksum from the [competition release](https://github.com/anneputarunbharadwaj/NiyuktiLens-Competition/releases/tag/v0.4.0), or clone this repository. Links and checks for a release are recorded against its exact commit.
+
 Install **CPython 3.13.15**. Open a terminal at the root of the extracted ZIP or a checkout of this repository. The first dependency installation can use public PyPI. The running demo uses loopback only.
 
 ### Windows PowerShell
@@ -58,6 +60,8 @@ python scripts/build_demo_release.py "$(git rev-parse HEAD)" niyuktilens-demo.zi
 python scripts/audit_release.py "$(git rev-parse HEAD)" --zip niyuktilens-demo.zip --checksum niyuktilens-demo.sha256
 ```
 
-For the commit argument in PowerShell, use `(git rev-parse HEAD)`. The package manifest pins each file to the stated Git commit. The Windows and Ubuntu workflow builds, verifies and uploads the ZIP and SHA-256 for the checked-out revision. The workflow link will show hosted results after publication.
+For the commit argument in PowerShell, use `(git rev-parse HEAD)`. The package manifest pins each file to the stated Git commit. The Windows and Ubuntu workflow builds and verifies the ZIP and SHA-256 for the checked-out revision. The release notes identify the exact hosted run and downloadable assets.
 
 [Architecture and Codex evidence](docs/submission/DEMO_RELEASE_EVIDENCE.md) · [Judging evidence](docs/submission/JUDGING_EVIDENCE.md) · [Verification and limitations](docs/verification/PHASE_4C_FINAL_SUBMISSION_READINESS.md) · [Third-party notices](docs/submission/THIRD_PARTY_NOTICES.md) · [Windows and Ubuntu workflow](https://github.com/anneputarunbharadwaj/NiyuktiLens-Competition/actions/workflows/release.yml)
+
+The original project code is released under the [MIT License](LICENSE).

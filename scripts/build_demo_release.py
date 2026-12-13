@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PUBLIC_FILES = (
     "README.md",
     "AGENTS.md",
+    "LICENSE",
     "requirements.lock",
     "src/niyuktilens/__init__.py",
     "src/niyuktilens/engine.py",

@@ -20,6 +20,6 @@ The four pinned GitHub Actions declare MIT licenses. [Checkout](https://github.c
 
 ## Project publication rights
 
-Project code, documentation and images require terms from the rights holder. That decision is pending for this local candidate. Third-party package licenses apply to the packages specified above. [GitHub guide to licensing a repository](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository)
+The owner confirmed publication rights for the included original project materials and authorized the [MIT License](../../LICENSE) for the original project code. The listed Python packages and GitHub Actions retain their upstream licenses and attributions. Installed copies carry their distribution license and notice files.
 
 The competition fixture notices and citation excerpts are fictional. Source PDFs, official excerpts, holdout worksheets, browser binaries, Python wheels and private documentation stay outside the release.
